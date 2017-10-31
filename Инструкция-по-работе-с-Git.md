@@ -38,4 +38,10 @@
 3. Фиксируем (**коммитим**) изменения (`git commit`) 
 4. Заливаем (**пушим**) их на удалённое хранилище (`git push`)
 
-INPRO
+## Где этому научиться
+
+1. Достаточно прочитать разделы 1.1-2.5 <a href="https://git-scm.com/book/ru/v2/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%9E-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8F-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B9">здесь</a> (официальная документация), там всё довольно подробно и понятно расписано
+
+2. <a href="https://tproger.ru/translations/git-quick-start/">Быстрое введение в Git</a>
+
+3. <a href="https://habrahabr.ru/company/2gis/blog/306166">Полезные фичи GitHub</a>
