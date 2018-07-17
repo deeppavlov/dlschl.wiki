@@ -34,6 +34,40 @@ files.download(<имя вашего файла, лежащего в Colab>)
 ```
 -- это для одного файла. Если нужно скачать много файлов/папку, можно написать цикл (если имена однотипные), или вручную для каждого вызвать эту команду. Папку можно удобно выкачать, если получить имена всех файлов в этой папке с помощью библиотеки [glob](https://pythonworld.ru/moduli/modul-glob.html) и выкачать их в цикле с помощью `files.download()`.
 
-* Чтобы *загрузить папку с файлами* со своего компьютера, придётся примонтировать свой Google Drive. О то, как это делается, лучше почитать в ноутбуке ниже:  
+* Чтобы *загрузить папку с файлами* со своего компьютера, запустите ячейку со следующей функцией:
 
-https://colab.research.google.com/notebooks/io.ipynb#scrollTo=F1-nafvN-NwW
+```
+def upload_files(path='./', verbose=False):
+  '''
+    Загружает выбранные файлы в папку path
+  '''
+  from google.colab import files
+  import os
+  
+  uploaded = files.upload()
+  if not os.path.exists(path):
+    os.makedirs(path)
+    
+  for name, bytes_ in uploaded.items():
+    open(os.path.join(path, name), 'wb').write(bytes_)
+    os.remove(name)
+    
+  if verbose:
+    print('Uploaded files: ' + '\n'.join(list(uploaded.keys())))
+```
+
+Использование -- в отдельной ячейке напишите:  
+
+```
+upload_files(path='<путь до папки, куда хотите закачать>')
+```
+
+Пример:  
+```
+upload_files(path='./data/train/')  
+```  
+
+Как посмотреть, что лежит в папке -- выполнить в отдельной ячейке:  
+```
+!ls <имя папки, например, data/train>
+```
